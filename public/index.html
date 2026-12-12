@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#102b35">
+<title>Voyago — умное планирование путешествий</title>
+<style>
+:root{--ink:#142f38;--muted:#6d8084;--bg:#f4f7f5;--card:#fff;--teal:#1c7772;--mint:#dff2e9;--line:#e5ece8;--gold:#e9b85b;--shadow:0 12px 36px rgba(19,49,54,.08)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}button,input,select{font:inherit}button{cursor:pointer}.shell{max-width:1200px;margin:auto;padding:0 28px}.topbar{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:#ffffffd9;backdrop-filter:blur(12px);position:sticky;top:0;z-index:5}.brand{display:flex;align-items:center;gap:10px;font-weight:850;font-size:22px;letter-spacing:-.8px}.logo{width:36px;height:36px;border-radius:12px;background:var(--teal);color:white;display:grid;place-items:center;font-size:19px}.nav{display:flex;gap:25px;color:var(--muted);font-size:14px}.nav a{color:inherit;text-decoration:none}.nav a:hover{color:var(--teal)}.top-actions{display:flex;align-items:center;gap:12px}.pill{border:1px solid var(--line);border-radius:30px;padding:10px 15px;background:white;color:var(--ink);font-size:13px}.hero{padding:54px 0 34px;display:grid;grid-template-columns:1.15fr .85fr;gap:35px;align-items:center}.eyebrow{color:var(--teal);font-size:12px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase}.hero h1{font-size:clamp(36px,5vw,59px);line-height:1.04;letter-spacing:-2.7px;margin:15px 0}.hero h1 span{color:var(--teal)}.hero p{color:var(--muted);font-size:16px;line-height:1.7;max-width:550px}.hero-art{min-height:260px;border-radius:28px;background:linear-gradient(145deg,#b9ddd1,#e6eee0 55%,#f5dcae);position:relative;overflow:hidden;box-shadow:var(--shadow);display:flex;align-items:center;justify-content:center}.sun{position:absolute;width:105px;height:105px;border-radius:50%;background:#f4c875;right:17%;top:16%}.mountain{position:absolute;bottom:-45px;width:0;height:0;border-left:190px solid transparent;border-right:190px solid transparent;border-bottom:230px solid #6c9c8b}.mountain.two{left:7%;border-left-width:150px;border-right-width:150px;border-bottom:180px solid #41776f}.mountain.three{right:-3%;border-left-width:180px;border-right-width:180px;border-bottom:205px solid #2e625f}.art-label{position:absolute;z-index:2;left:24px;top:22px;background:#ffffffc9;padding:10px 14px;border-radius:14px;font-size:12px;font-weight:700}.search-card{background:var(--card);padding:24px;border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);margin-bottom:38px}.section-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.section-head h2{font-size:20px;margin:0;letter-spacing:-.5px}.sub{color:var(--muted);font-size:13px}.form-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr .8fr;gap:12px}.field label{display:block;font-size:11px;font-weight:750;color:var(--muted);margin:0 0 8px 3px}.field input,.field select{width:100%;border:1px solid var(--line);background:#fbfcfb;border-radius:12px;padding:13px 12px;color:var(--ink);outline:none}.field input:focus,.field select:focus{border-color:var(--teal)}.primary{background:var(--teal);color:#fff;border:0;border-radius:12px;padding:13px 20px;font-weight:750;transition:.2s}.primary:hover{background:#155d59;transform:translateY(-1px)}.search-button{margin-top:19px;width:100%}.layout{display:grid;grid-template-columns:1.3fr .7fr;gap:20px;margin-bottom:30px}.panel{background:white;border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 6px 22px rgba(19,49,54,.035)}.panel h3{margin:0 0 5px;font-size:18px}.panel-head{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:19px}.tag{font-size:11px;color:var(--teal);background:var(--mint);padding:7px 10px;border-radius:30px;font-weight:750}.route-list{display:grid;gap:12px}.route-item{display:flex;align-items:center;gap:13px;padding:12px;border:1px solid var(--line);border-radius:14px}.route-icon{width:39px;height:39px;border-radius:12px;background:#edf5f1;display:grid;place-items:center;font-size:18px}.route-info{flex:1}.route-info strong{display:block;font-size:14px}.route-info small{color:var(--muted);font-size:12px}.route-price{font-size:13px;font-weight:800}.budget-total{font-size:34px;font-weight:850;letter-spacing:-1px;margin:9px 0 3px}.budget-total small{font-size:13px;color:var(--muted);font-weight:500;letter-spacing:0}.budget-bar{height:10px;border-radius:20px;background:#edf1ef;overflow:hidden;display:flex;margin:18px 0}.budget-bar span:nth-child(1){background:#1c7772;width:42%}.budget-bar span:nth-child(2){background:#e9b85b;width:30%}.budget-bar span:nth-child(3){background:#8bb8a3;width:18%}.budget-bar span:nth-child(4){background:#d7e4dd;width:10%}.legend{display:grid;gap:11px}.legend-row{display:flex;justify-content:space-between;font-size:13px;color:var(--muted)}.legend-row b{color:var(--ink)}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:8px;background:#1c7772}.legend-row:nth-child(2) .dot{background:#e9b85b}.legend-row:nth-child(3) .dot{background:#8bb8a3}.legend-row:nth-child(4) .dot{background:#d7e4dd}.features{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:42px}.feature{background:white;border:1px solid var(--line);border-radius:18px;padding:20px}.feature-icon{font-size:23px;margin-bottom:13px}.feature h4{margin:0 0 7px;font-size:15px}.feature p{margin:0;color:var(--muted);font-size:12px;line-height:1.6}.feature button{margin-top:14px;background:none;border:0;color:var(--teal);padding:0;font-size:12px;font-weight:800}.footer{border-top:1px solid var(--line);padding:23px 0 35px;color:var(--muted);font-size:12px;display:flex;justify-content:space-between;gap:20px}.notice{font-size:11px;color:var(--muted);line-height:1.5;margin-top:12px}.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);background:#173b40;color:white;padding:13px 18px;border-radius:12px;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:.25s;z-index:10;font-size:13px}.toast.show{opacity:1;transform:translate(-50%,0)}.modal-back{position:fixed;inset:0;background:#102b3570;display:none;align-items:center;justify-content:center;padding:18px;z-index:20}.modal-back.open{display:flex}.modal{background:white;border-radius:20px;padding:24px;max-width:460px;width:100%;box-shadow:var(--shadow)}.modal h3{margin:0 0 10px}.modal p{font-size:13px;line-height:1.6;color:var(--muted)}.modal .primary{width:100%;margin-top:12px}
+@media(max-width:800px){.shell{padding:0 17px}.nav{display:none}.hero{grid-template-columns:1fr;padding-top:38px}.hero-art{min-height:210px}.form-grid{grid-template-columns:1fr 1fr}.layout{grid-template-columns:1fr}.features{grid-template-columns:1fr 1fr}.topbar{height:65px}}
+@media(max-width:480px){.hero h1{font-size:39px}.form-grid{grid-template-columns:1fr}.features{grid-template-columns:1fr}.top-actions .pill{display:none}.search-card{padding:18px}.footer{flex-direction:column}}
+</style>
+<style>.acc-back{position:fixed;inset:0;background:rgba(20,47,56,.45);display:none;align-items:flex-start;justify-content:center;padding:5vh 16px;overflow:auto;z-index:50}.acc-back.open{display:flex}.acc{background:#fff;border-radius:22px;box-shadow:var(--shadow);width:100%;max-width:720px;padding:26px}.acc h3{margin:0 0 4px}.acc .sub{color:var(--muted);font-size:14px;margin:0 0 16px}.acc input{width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;margin:6px 0 12px}.acc .row{display:flex;gap:10px;flex-wrap:wrap}.acc .row>*{flex:1}.acc .link{background:none;border:0;color:var(--teal);padding:6px 0;text-decoration:underline}.tcard{border:1px solid var(--line);border-radius:16px;padding:14px;margin:12px 0}.tcard .top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.tcard b.price{font-size:22px}.up{color:#c0392b}.down{color:#1a8a5a}.tcard .tgt{display:flex;gap:8px;align-items:center;margin-top:8px;font-size:13px;color:var(--muted)}.tcard .tgt input{width:140px;margin:0;padding:6px 8px}.live{display:inline-block;width:8px;height:8px;border-radius:50%;background:#1a8a5a;margin-right:6px;animation:p 1.4s infinite}@keyframes p{50%{opacity:.25}}.note{background:var(--mint);border-radius:12px;padding:10px 12px;font-size:13px;margin:10px 0}</style>
+<style>#google_translate_element{min-height:34px;display:flex;align-items:center}#google_translate_element select{border:1px solid var(--line);border-radius:999px;padding:8px 10px;background:#fff;color:var(--ink);max-width:150px}.goog-te-gadget{font-size:0!important}.goog-te-gadget span{display:none}.goog-te-banner-frame,.skiptranslate>iframe{display:none!important}body{top:0!important}#curSel{max-width:130px;border:1px solid var(--line)}.top-actions{gap:8px;flex-wrap:wrap}</style>
+<script data-noptimize="1" data-cfasync="false" data-wpfc-render="false" data-no-defer="1" data-cmp-ab="2">
+  (function () {
+    var script = document.createElement("script");
+    script.async = 1;
+    script.setAttribute("data-cmp-ab","2");
+    script.src = 'https://emrldco.com/NjE1OTgx.js?t=615981';
+    document.head.appendChild(script);
+  })();
+</script>
+</head>
+<body>
+<header class="topbar">
+  <div class="shell" style="display:flex;align-items:center;justify-content:space-between;width:100%">
+    <div class="brand" translate="no"><div class="logo">✦</div>voyago<span style="color:var(--teal)">.</span></div>
+    <nav class="nav"><a href="#planner">Планировщик</a><a href="#budget">Бюджет</a><a href="#services">Возможности</a></nav>
+    <div class="top-actions"><div id="google_translate_element"></div><select class="pill" id="curSel" translate="no" onchange="setCur(this.value)" aria-label="Валюта / Currency"></select><button class="pill" id="authBtn" onclick="authClick()">Войти</button></div>
+  </div>
+</header>
+<main class="shell">
+  <section class="hero">
+    <div>
+      <div class="eyebrow">Путешествия без лишних хлопот</div>
+      <h1>Весь мир.<br><span>Один умный</span><br>план.</h1>
+      <p>Соберите маршрут, оцените расходы и подготовьтесь к поездке в одном месте. Ваш персональный помощник для путешествий.</p>
+    </div>
+    <div class="hero-art" aria-label="Иллюстрация горного путешествия">
+      <div class="art-label">✦ Ваше следующее приключение начинается здесь</div><div class="sun"></div><div class="mountain"></div><div class="mountain two"></div><div class="mountain three"></div>
+    </div>
+  </section>
+
+  <section class="search-card" id="planner">
+    <div class="section-head"><div><h2>Куда отправимся?</h2><div class="sub">Укажите основные детали — начнём планировать</div></div><span class="tag">AI TRIP PLANNER</span></div>
+    <div class="form-grid">
+      <div class="field"><label>МАРШРУТ</label><input id="destination" placeholder="Например, Алматы — Стамбул — Рим" value="Алматы — Стамбул"></div>
+      <div class="field"><label>ДАТА ВЫЛЕТА</label><input id="depart" type="date"></div>
+      <div class="field"><label>ДАТА ВОЗВРАЩЕНИЯ</label><input id="return" type="date"></div>
+      <div class="field"><label>ПУТЕШЕСТВЕННИКИ</label><select id="people"><option value="1">1 человек</option><option value="2" selected>2 человека</option><option value="3">3 человека</option><option value="4">4 человека</option><option value="5">5 человек</option></select></div>
+    </div>
+    <button class="primary search-button" onclick="buildTrip()">✦ Рассчитать путешествие</button>
+    <div class="notice">Демонстрационный расчёт: цены ниже условные и не являются предложениями авиакомпаний или отелей.</div>
+  </section>
+
+  <section class="layout">
+    <div class="panel">
+      <div class="panel-head"><div><h3>Ваш маршрут</h3><div class="sub" id="routeSubtitle">Предварительный план поездки</div></div><span class="tag">МАРШРУТ</span></div>
+      <div class="route-list" id="routeList">
+        <div class="route-item"><div class="route-icon">✈️</div><div class="route-info"><strong>Перелёт туда и обратно</strong><small>Алматы → Стамбул → Алматы</small></div><div class="route-price">от 220 000 ₸</div></div>
+        <div class="route-item"><div class="route-icon">🏨</div><div class="route-info"><strong>Проживание</strong><small>Отель или апартаменты · 5 ночей</small></div><div class="route-price">от 150 000 ₸</div></div>
+        <div class="route-item"><div class="route-icon">🚇</div><div class="route-info"><strong>Транспорт и трансферы</strong><small>Аэропорт, городской транспорт</small></div><div class="route-price">от 35 000 ₸</div></div>
+        <div class="route-item"><div class="route-icon">🍽️</div><div class="route-info"><strong>Питание и впечатления</strong><small>Кафе, музеи и экскурсии</small></div><div class="route-price">от 90 000 ₸</div></div>
+      </div>
+    </div>
+    <div class="panel" id="budget">
+      <div class="panel-head"><div><h3>Бюджет поездки</h3><div class="sub">Ориентировочная оценка</div></div><span class="tag" id="curTag" translate="no">KZT</span></div>
+      <div class="budget-total" id="total">495 000 ₸ <small>на двоих</small></div>
+      <div class="sub">Примерная общая стоимость</div>
+      <div class="budget-bar"><span></span><span></span><span></span><span></span></div>
+      <div class="legend">
+        <div class="legend-row"><span><i class="dot"></i>Перелёты</span><b id="flightCost">220 000 ₸</b></div>
+        <div class="legend-row"><span><i class="dot"></i>Проживание</span><b id="hotelCost">150 000 ₸</b></div>
+        <div class="legend-row"><span><i class="dot"></i>Транспорт и еда</span><b id="dailyCost">125 000 ₸</b></div>
+        <div class="legend-row"><span><i class="dot"></i>Резерв 10%</span><b id="reserveCost">45 000 ₸</b></div>
+      </div>
+      <div class="notice">Фактическая стоимость зависит от дат, наличия мест, курса валют и выбранного уровня комфорта.</div>
+      <div class="notice" id="rateNote"></div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="section-head"><div><h2>Помощник путешественника</h2><div class="sub">Всё необходимое для подготовки к поездке</div></div></div>
+    <div class="features">
+      <article class="feature"><div class="feature-icon">🛂</div><h4>Визы и документы</h4><p>Проверка въездных требований по гражданству, маршруту и срокам поездки.</p><button onclick="openModal('visa')">Проверить требования →</button></article>
+      <article class="feature"><div class="feature-icon">🔔</div><h4>Мониторинг цен</h4><p>Следите за стоимостью билетов и проживания и получайте уведомления об изменениях.</p><button onclick="openModal('price')">Настроить уведомление →</button></article>
+      <article class="feature"><div class="feature-icon">🧭</div><h4>Умный маршрут</h4><p>Подбор порядка городов и идей, чтобы сэкономить время и деньги.</p><button onclick="showToast('Оптимизатор маршрута будет подключён в следующей версии')">Оптимизировать →</button></article>
+      <article class="feature"><div class="feature-icon">✈️</div><h4>Авиабилеты</h4><p>Поиск рейсов и сравнение доступных предложений от поставщиков.</p><button onclick="showToast('Поиск билетов подключается через партнёрские API')">Найти билеты →</button></article>
+      <article class="feature"><div class="feature-icon">🏡</div><h4>Отели и жильё</h4><p>Подбор вариантов размещения под бюджет и предпочтения.</p><button onclick="showToast('Поиск жилья появится после подключения поставщика')">Найти жильё →</button></article>
+      <article class="feature"><div class="feature-icon">🤝</div><h4>Специалисты</h4><p>В перспективе — каталог проверенных визовых консультантов, переводчиков и юристов.</p><button onclick="showToast('Каталог специалистов запланирован для следующих этапов')">Найти специалиста →</button></article>
+    </div>
+  </section>
+  <footer class="footer"><span>© 2026 Voyago · Концепт умного планировщика путешествий</span><span>Сделано, чтобы путешествовать проще ✦</span></footer>
+</main>
+<div class="toast" id="toast"></div>
+<div class="modal-back" id="modalBack" onclick="if(event.target===this)closeModal()"><div class="modal"><h3 id="modalTitle">Помощник</h3><p id="modalText"></p><div id="modalExtra"></div><button class="primary" onclick="closeModal()">Понятно</button></div></div>
+<div class="acc-back" id="accBack" onclick="if(event.target===this)accClose()"><div class="acc" id="acc"></div></div>
+<script>
+let CUR='KZT';const fmt=n=>money(n);
+function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.classList.remove('show'),3000)}
+function buildTrip(silent){
+ const dest=document.getElementById('destination').value.trim()||'Ваш маршрут';
+ const people=Number(document.getElementById('people').value);
+ const a=document.getElementById('depart').value,b=document.getElementById('return').value;
+ let nights=5;
+ if(a&&b){const diff=(new Date(b)-new Date(a))/86400000;if(diff>0)nights=Math.min(30,Math.round(diff));else{showToast('Дата возвращения должна быть позже даты вылета');return}}
+ const flight=110000*people,hotel=30000*nights,daily=25000*nights*people/2;
+ const base=flight+hotel+daily,reserve=base*.1,total=base+reserve;
+ document.getElementById('routeSubtitle').textContent=dest+' · '+nights+' ночей · '+people+' чел.';
+ document.getElementById('routeList').innerHTML=`
+ <div class="route-item"><div class="route-icon">✈️</div><div class="route-info"><strong>Перелёт туда и обратно</strong><small>${dest}</small></div><div class="route-price">${fmt(flight)}</div></div>
+ <div class="route-item"><div class="route-icon">🏨</div><div class="route-info"><strong>Проживание</strong><small>${nights} ночей · ориентир</small></div><div class="route-price">${fmt(hotel)}</div></div>
+ <div class="route-item"><div class="route-icon">🍽️</div><div class="route-info"><strong>Транспорт, питание и впечатления</strong><small>Ориентир на весь период</small></div><div class="route-price">${fmt(daily)}</div></div>`;
+ document.getElementById('total').innerHTML=fmt(total)+' <small>на '+people+' чел.</small>';
+ document.getElementById('flightCost').textContent=fmt(flight);
+ document.getElementById('hotelCost').textContent=fmt(hotel);
+ document.getElementById('dailyCost').textContent=fmt(daily);
+ document.getElementById('reserveCost').textContent=fmt(reserve);
+ window.lastTrip={route:dest,people,nights,total,flight,dep:a,ret:b};
+ document.getElementById('routeList').insertAdjacentHTML('beforeend','<button class="primary" style="margin-top:14px;width:100%" onclick="saveTrip()">★ Сохранить в личный кабинет</button>');
+ if(!silent)showToast('Предварительный бюджет рассчитан');
+}
+function openModal(type){
+ const title=document.getElementById('modalTitle'),txt=document.getElementById('modalText'),extra=document.getElementById('modalExtra');
+ if(type==='visa'){title.textContent='Проверка визовых требований';txt.textContent='Для корректной проверки понадобятся гражданство, тип паспорта, все страны маршрута, цель и даты поездки. В этой демоверсии проверка ещё не подключена к официальным базам — не используйте её для принятия решения о поездке.';extra.innerHTML='<div class="field"><label>ГРАЖДАНСТВО</label><select><option>Казахстан</option><option>Другая страна</option></select></div>'}
+ else{title.textContent='Уведомление об изменении цены';txt.textContent='В рабочей версии можно будет сохранить маршрут и желаемую цену, а система будет отслеживать предложения поставщиков. Сейчас отправка уведомлений не подключена.';extra.innerHTML='<div class="field"><label>ЖЕЛАЕМАЯ ЦЕНА ('+CUR+')</label><input type="number" placeholder="Например, 200000"></div>'}
+ document.getElementById('modalBack').classList.add('open')
+}
+function closeModal(){document.getElementById('modalBack').classList.remove('open')}
+
+/* ===== Личный кабинет (демо: данные хранятся только в этом браузере) ===== */
+const LS=localStorage,esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const jget=(k,d)=>{try{return JSON.parse(LS.getItem(k))??d}catch(e){return d}},jset=(k,v)=>LS.setItem(k,JSON.stringify(v));
+async function sha(t){if(window.crypto&&crypto.subtle){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}let h=5381;for(const c of t)h=(h*33)^c.charCodeAt(0);return String(h>>>0)}
+const me=()=>LS.getItem('vg_session'),trips=()=>jget('vg_trips_'+me(),[]),setTrips=t=>jset('vg_trips_'+me(),t);
+function accOpen(h){document.getElementById('acc').innerHTML=h;document.getElementById('accBack').classList.add('open')}
+function accClose(){document.getElementById('accBack').classList.remove('open')}
+function refreshBtn(){document.getElementById('authBtn').textContent=me()?'👤 Кабинет':'Войти'}
+function authClick(){me()?renderCabinet():renderAuth('login')}
+function renderAuth(mode,err=''){const reg=mode==='reg';accOpen(`<h3>${reg?'Создать личный кабинет':'Вход в личный кабинет'}</h3><p class="sub">Демо: аккаунт хранится только в этом браузере и не синхронизируется между устройствами.</p>${err?`<div class="note" style="background:#fde8e6">${esc(err)}</div>`:''}<label>EMAIL</label><input id="aEmail" type="email" placeholder="name@example.com"><label>ПАРОЛЬ (от 8 символов)</label><input id="aPass" type="password"><button class="primary" style="width:100%" onclick="doAuth('${mode}')">${reg?'Зарегистрироваться':'Войти'}</button><button class="link" onclick="renderAuth('${reg?'login':'reg'}')">${reg?'Уже есть аккаунт? Войти':'Нет аккаунта? Создать'}</button>`)}
+async function doAuth(mode){const e=document.getElementById('aEmail').value.trim().toLowerCase(),p=document.getElementById('aPass').value,users=jget('vg_users',{});
+ if(!/^\S+@\S+\.\S+$/.test(e)||p.length<8)return renderAuth(mode,'Введите корректный email и пароль от 8 символов');
+ if(mode==='reg'){if(users[e])return renderAuth('reg','Этот email уже зарегистрирован');const salt=Math.random().toString(36).slice(2);users[e]={salt,hash:await sha(salt+p)};jset('vg_users',users)}
+ else{const u=users[e];if(!u||u.hash!==await sha(u.salt+p))return renderAuth('login','Неверный email или пароль')}
+ LS.setItem('vg_session',e);refreshBtn();renderCabinet();startLive()}
+function logout(){LS.removeItem('vg_session');refreshBtn();accClose();showToast('Вы вышли из кабинета')}
+function saveTrip(){if(!window.lastTrip)return;if(!me()){showToast('Войдите, чтобы сохранить маршрут');return renderAuth('reg')}
+ const t=lastTrip,list=trips();const pr=parseRoute(t.route);list.unshift({id:Date.now(),route:t.route,people:t.people,nights:t.nights,total:t.total,base:t.flight,price:t.flight,hist:[t.flight],target:null,notified:false,o:pr.o,d:pr.d,dep:t.dep||'',ret:t.ret||'',src:'demo'});setTrips(list);startLive();showToast('Маршрут сохранён в кабинете')}
+function spark(h){if(h.length<2)return'';const mn=Math.min(...h),mx=Math.max(...h),r=mx-mn||1,pts=h.map((v,i)=>`${(i/(h.length-1)*180).toFixed(1)},${(34-(v-mn)/r*30).toFixed(1)}`).join(' ');return`<svg width="180" height="38"><polyline fill="none" stroke="#1c7772" stroke-width="2" points="${pts}"/></svg>`}
+function renderCabinet(){const l=trips();accOpen(`<div class="row" style="align-items:center"><div><h3>Личный кабинет</h3><p class="sub" style="margin:0">${esc(me())}</p></div><button class="link" style="flex:0" onclick="logout()">Выйти</button></div><div class="note" id="liveNote">${liveNote()}</div>${l.length?'':'<p class="sub">Пока нет маршрутов. Рассчитайте поездку на главной странице и нажмите «Сохранить в личный кабинет».</p>'}<div id="tripList">${l.map(tripCard).join('')}</div><button class="primary" style="width:100%;margin-top:8px" onclick="accClose();location.hash='#planner'">+ Новый маршрут</button>`)}
+function tripCard(t){const d=t.price-t.hist[Math.max(0,t.hist.length-2)],cls=d>0?'up':'down',arrow=d>0?'▲':d<0?'▼':'•';return`<div class="tcard" id="t${t.id}"><div class="top"><div><b>${esc(t.route)}</b><div class="sub" style="margin:2px 0 0">${t.people} чел. · ${t.nights} ноч. · бюджет ${fmt(t.total)}</div></div><div style="text-align:right"><div class="sub" style="margin:0">Авиабилеты</div><b class="price ${cls}">${fmt(t.price)} ${arrow}</b></div></div>${spark(t.hist)}${badge(t)}<div class="tgt">Уведомить при цене ≤ <input type="number" value="${t.target?Math.round(toCur(t.target)):''}" placeholder="${CUR}" onchange="setTarget(${t.id},this.value)"><button class="link" style="margin-left:auto" onclick="delTrip(${t.id})">Удалить</button></div></div>`}
+function setTarget(id,v){const l=trips(),t=l.find(x=>x.id===id);if(t){t.target=Number(v)>0?Math.round(fromCur(Number(v))):null;t.notified=false;setTrips(l);showToast(t.target?'Уведомление настроено':'Уведомление отключено')}}
+function delTrip(id){setTrips(trips().filter(x=>x.id!==id));renderCabinet()}
+const CITY=[['ALA','алматы','almaty'],['NQZ','астана','нур-султан','astana'],['CIT','шымкент','shymkent'],['IST','стамбул','istanbul'],['AYT','анталья','antalya'],['ROM','рим','rome'],['PAR','париж','paris'],['LON','лондон','london'],['BER','берлин','berlin'],['MAD','мадрид','madrid'],['BCN','барселона','barcelona'],['DXB','дубай','dubai'],['MOW','москва','moscow'],['LED','санкт-петербург','петербург','saint petersburg'],['TAS','ташкент','tashkent'],['FRU','бишкек','bishkek'],['TBS','тбилиси','tbilisi'],['BAK','баку','baku'],['EVN','ереван','yerevan'],['BJS','пекин','beijing'],['SHA','шанхай','shanghai'],['TYO','токио','tokyo'],['SEL','сеул','seoul'],['BKK','бангкок','bangkok'],['SIN','сингапур','singapore'],['NYC','нью-йорк','new york'],['PRG','прага','prague'],['VIE','вена','vienna'],['AMS','амстердам','amsterdam'],['MIL','милан','milan'],['ATH','афины','athens'],['CAI','каир','cairo'],['DEL','дели','delhi'],['WAW','варшава','warsaw'],['BUD','будапешт','budapest'],['LIS','лиссабон','lisbon'],['TLV','тель-авив','tel aviv']];
+const IATA={};CITY.forEach(r=>r.slice(1).forEach(n=>IATA[n]=r[0]));
+const iata=x=>{x=(x||'').trim();return IATA[x.toLowerCase()]||(/^[A-Za-z]{3}$/.test(x)?x.toUpperCase():null)};
+function parseRoute(r){const p=r.split(/\s*(?:—|–|→|->)\s*|\s+-\s+|\s*,\s*/).filter(Boolean);return{o:p[0]?iata(p[0]):null,d:p[1]?iata(p[1]):null}}
+let realOK=null,liveTimer,busy=false;
+function liveNote(){return realOK===true?'<span class="live"></span>Цены авиабилетов берутся из Aviasales (кеш недавних поисков пользователей, а не мгновенные цены). Мы проверяем их каждые 10 минут.':'<span class="live"></span><b>Демо-симуляция цен.</b> Реальные цены появятся после подключения сервера цен (см. README). Для маршрута нужны города из списка или коды IATA, например «ALA — IST».'}
+function badge(t){const sub='<div class="sub" style="margin:6px 0 0;font-size:12px">';
+ if(t.src==='live'){const tm=new Date(t.checked).toLocaleTimeString(LOC,{hour:'2-digit',minute:'2-digit'}),i=t.info||{},ok=i.link&&i.link.startsWith('https://www.aviasales.com/');return sub+'<span class="live"></span>Aviasales (кеш) · проверено '+tm+(i.airline?' · '+esc(i.airline):'')+(ok?' · <a href="'+esc(i.link)+'" target="_blank" rel="noopener">Смотреть билет →</a>':'')+'</div>'}
+ if(t.src==='none')return sub+'Нет данных Aviasales по этому направлению и датам.</div>';
+ return sub+(t.o&&t.d?'Демо-симуляция: сервер цен не подключён.':'Демо-цена. Укажите города из списка или коды IATA (например, ALA — IST).')+'</div>'}
+async function refreshReal(t){const q=new URLSearchParams({origin:t.o,destination:t.d});if(t.dep)q.set('depart',t.dep);if(t.ret)q.set('ret',t.ret);
+ try{const r=await fetch('/.netlify/functions/prices?'+q);if(!r.ok||!(r.headers.get('content-type')||'').includes('json'))throw 0;const j=await r.json();if(!Array.isArray(j.prices))throw 0;realOK=true;t.checked=Date.now();
+  if(!j.prices.length){t.src='none';return}
+  const p=j.prices[0];t.price=Math.round(p.price*RATES.KZT*t.people/100)*100;t.base=t.price;t.src='live';t.info={airline:p.airline,link:p.link,departure_at:p.departure_at};t.hist.push(t.price);if(t.hist.length>30)t.hist.shift()}
+ catch(e){realOK=false}}
+function simulate(t){const p=t.price*(1+(Math.random()-.5)*.04);t.price=Math.round(Math.min(t.base*1.3,Math.max(t.base*.7,p))/100)*100;t.src='demo';t.hist.push(t.price);if(t.hist.length>30)t.hist.shift()}
+function paint(l){if(document.getElementById('accBack').classList.contains('open')&&document.getElementById('tripList')){document.getElementById('tripList').innerHTML=l.map(tripCard).join('');const n=document.getElementById('liveNote');if(n)n.innerHTML=liveNote()}}
+async function tick(){if(busy||!me())return;busy=true;try{const l=trips();let ch=false;
+ for(const t of l){if(t.o&&t.d&&realOK!==false&&(!t.checked||Date.now()-t.checked>6e5)){await refreshReal(t);ch=true}
+  if(t.src==='demo'||realOK===false&&t.src!=='live'&&t.src!=='none'){simulate(t);ch=true}
+  if(t.target&&t.price<=t.target&&!t.notified&&t.src!=='none'){t.notified=true;showToast('Цена на «'+t.route+'» упала до '+fmt(t.price))}}
+ if(ch){setTrips(l);paint(l)}}finally{busy=false}}
+function startLive(){clearInterval(liveTimer);if(!me())return;tick();liveTimer=setInterval(tick,5000)}
+refreshBtn();startLive();
+
+/* ===== Валюты ===== */
+const NAMES_FALLBACK={};
+// Приблизительные курсы (единиц валюты за 1 USD) — используются, если сервис курсов недоступен
+let RATES={USD:1,EUR:.86,GBP:.75,KZT:520,RUB:80,TRY:42,CNY:7.1,JPY:150,AED:3.6725,UZS:12000,KGS:87,GEL:2.7,UAH:41,PLN:3.7,CZK:21,CHF:.8,CAD:1.38,AUD:1.52,INR:85,KRW:1400,THB:33,SGD:1.3,SAR:3.75,EGP:48,BRL:5.5,MXN:18.5,IDR:16000,VND:25000,ILS:3.5,AZN:1.7,AMD:390,BYN:3.2,SEK:9.5,NOK:10.3,HUF:350,RON:4.4,MYR:4.4,ZAR:18};
+let ratesLive=false,ratesDate='';
+const LOC=navigator.language||'ru-RU';
+const toCur=k=>k/RATES.KZT*RATES[CUR],fromCur=v=>v/RATES[CUR]*RATES.KZT;
+function money(kzt){const v=toCur(kzt);try{return new Intl.NumberFormat(LOC,{style:'currency',currency:CUR,maximumFractionDigits:v<100?2:0}).format(v)}catch(e){return Math.round(v).toLocaleString()+' '+CUR}}
+function curLabel(c){let n='';try{n=new Intl.DisplayNames([LOC],{type:'currency'}).of(c)}catch(e){}return c+(n&&n!==c?' — '+n:'')}
+function fillCur(){const sel=document.getElementById('curSel');sel.innerHTML=Object.keys(RATES).sort().map(c=>`<option value="${c}">${esc(curLabel(c))}</option>`).join('');sel.value=CUR}
+function rateNote(){document.getElementById('rateNote').textContent=ratesLive?('Курсы валют обновлены: '+ratesDate+'. Расчёт остаётся условным.'):'Курсы валют приблизительные: актуальный курс получить не удалось. Расчёт остаётся условным.'}
+function setCur(c){if(!RATES[c])return;CUR=c;LS.setItem('vg_cur',c);document.getElementById('curTag').textContent=c;document.documentElement.setAttribute('data-cur',c);buildTrip(true);if(document.getElementById('accBack').classList.contains('open')&&me())renderCabinet()}
+async function loadRates(){try{const c=jget('vg_rates',null);if(c&&Date.now()-c.t<6*3600e3){applyRates(c.rates,c.date);return}
+ const r=await fetch('https://open.er-api.com/v6/latest/USD');const d=await r.json();if(d.result!=='success'||!d.rates)throw 0;
+ const date=new Date(d.time_last_update_utc).toLocaleDateString(LOC);jset('vg_rates',{t:Date.now(),rates:d.rates,date});applyRates(d.rates,date)}catch(e){rateNote()}}
+function applyRates(r,date){if(!r.KZT)return rateNote();RATES=Object.assign({},r);ratesLive=true;ratesDate=date;fillCur();if(!RATES[CUR])CUR='KZT';document.getElementById('curSel').value=CUR;rateNote();buildTrip(true);if(document.getElementById('accBack').classList.contains('open')&&me())renderCabinet()}
+(function initCur(){const m={KZ:'KZT',RU:'RUB',US:'USD',GB:'GBP',TR:'TRY',DE:'EUR',FR:'EUR',ES:'EUR',IT:'EUR',CN:'CNY',JP:'JPY',AE:'AED',UZ:'UZS',KG:'KGS',GE:'GEL',UA:'UAH',PL:'PLN',IN:'INR',KR:'KRW',CA:'CAD',AU:'AUD',BR:'BRL'};
+ const reg=(LOC.split('-')[1]||'').toUpperCase();CUR=LS.getItem('vg_cur')||m[reg]||'KZT';if(!RATES[CUR])CUR='KZT';
+ fillCur();document.getElementById('curTag').textContent=CUR;rateNote();buildTrip(true);loadRates()})();
+/* ===== Языки: виджет Google Translate (100+ языков) ===== */
+function googleTranslateElementInit(){try{new google.translate.TranslateElement({pageLanguage:'ru',layout:google.translate.TranslateElement.InlineLayout.SIMPLE,autoDisplay:false},'google_translate_element')}catch(e){}}
+</script>
+<script async src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+</body>
+</html>
